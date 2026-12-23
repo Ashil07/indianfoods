@@ -16,7 +16,7 @@ export default function CategoriesPage() {
   const row = (c: Category, index: number, siblings: Category[]) => (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
       <ShopImage image={c.image} className="size-12 rounded-lg" />
-      <Link href={`/admin/categories/${c.id}`} className="min-w-0 flex-1 py-2">
+      <Link href={`/admin/categories/${c.id}`} className="min-w-36 flex-1 py-2">
         <span className="font-medium text-brand underline underline-offset-4">{c.name}</span> {!c.active && <HiddenBadge />}
         <span className="block text-sm text-muted">{plural(productsInCategory(view, c.id).length, "product")}</span>
       </Link>

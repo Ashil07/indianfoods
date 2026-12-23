@@ -42,7 +42,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
             <Link href="/" className="inline-flex min-h-11 items-center text-brand underline-offset-4 hover:underline">
               View shop
             </Link>
-            <Button tone="plain" onClick={() => unlocked.set(false)}>
+            <Button tone="plain" className="min-w-11" onClick={() => unlocked.set(false)}>
               Lock
             </Button>
           </div>
