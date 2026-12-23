@@ -54,6 +54,12 @@ describe("the searches in the brief", () => {
     for (const q of ["rice 5 kg", "rice 5kg", "5 KG rice", "rice 5 kilo", "rice 5 k", "rice 5"])
       expect(chosenSize(q), q).toBe("5 kg");
   });
+  it("a weight for a loose item starts the slider there", () => {
+    for (const q of ["onion 3 kg", "3kg pyaz", "onion 3 k"]) expect(names(q)[0], q).toBe("Onion");
+    expect(index.search("onion 3 kg").products[0].weight).toBe(3);
+    expect(index.search("potato 500 g").products[0].weight).toBe(0.5);
+    expect(index.search("onion").products[0].weight).toBeNull();
+  });
   it("a product code", () => {
     for (const q of ["SOAP02", "soap02", "soap 02", "SOAP-02"]) {
       expect(names(q)[0], q).toBe("Mysore Sandal Soap");

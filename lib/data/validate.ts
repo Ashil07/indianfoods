@@ -1,5 +1,6 @@
 import { codeKey, normaliseName, tidy } from "@/lib/text";
 import { parseWhatsAppNumber } from "@/lib/phone";
+import { PER_KG_LABEL } from "@/lib/weight";
 import type {
   BannerInput,
   Catalogue,
@@ -43,7 +44,7 @@ export function validateProduct(input: ProductInput, catalogue: Catalogue): Fiel
     }
     codes.add(code);
 
-    const label = normaliseName(v.label);
+    const label = normaliseName(v.loose ? PER_KG_LABEL : v.label);
     if (!label && input.variants.length > 1) errors[`variants.${i}.label`] = "Enter the size, like 500 g";
     else if (label.length > LIMITS.label) errors[`variants.${i}.label`] = "Keep the size short";
     else if (label && labels.has(label)) errors[`variants.${i}.label`] = "This size is listed twice";

@@ -105,6 +105,12 @@ describe("matching rows to products", () => {
     expect(product(catalogue, "N1").id).toBe(product(catalogue, "N2").id);
     expect(product(catalogue, "N3").id).not.toBe(product(catalogue, "N1").id);
   });
+  it("keeps a loose item loose, unless its size is no longer 1 kg", async () => {
+    const same = save(sampleCatalogue(), await csv("POT01,Potato,1 kg,Vegetables,,36,,"));
+    expect(variant(same.catalogue, "POT01")).toMatchObject({ loose: true, label: "1 kg", price: 3600 });
+    const packed = save(sampleCatalogue(), await csv("POT01,Potato,5 kg,Vegetables,,150,,"));
+    expect(variant(packed.catalogue, "POT01")).toMatchObject({ loose: false, label: "5 kg", price: 15000 });
+  });
   it("adds a new size to an existing product", async () => {
     const { catalogue } = save(sampleCatalogue(), await csv("PAN2K,Paneer,2 kg,Dairy,,780,,"));
     expect(product(catalogue, "PAN2K").id).toBe("prd_paneer");
@@ -127,7 +133,7 @@ describe("matching rows to products", () => {
   it("merges a product into another without leaving an empty one", async () => {
     const { catalogue } = save(sampleCatalogue(), await csv("ONI01,Potato,Onion 1 kg,Vegetables,,,,", "ONI05,Potato,Onion 5 kg,Vegetables,,,,"));
     expect(catalogue.products.some((p) => p.id === "prd_onion")).toBe(false);
-    expect(catalogue.variants.filter((v) => v.product_id === "prd_potato")).toHaveLength(4);
+    expect(catalogue.variants.filter((v) => v.product_id === "prd_potato")).toHaveLength(3);
     expect(catalogue.home_section_items.some((i) => i.product_id === "prd_onion")).toBe(false);
   });
   it("uses an existing subcategory named in the category column", async () => {

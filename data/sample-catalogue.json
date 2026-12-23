@@ -262,8 +262,7 @@
       "keywords": ["pyaz", "pyaaz", "kanda", "savala", "ulli"],
       "image": "/sample/onion.webp",
       "variants": [
-        { "label": "1 kg", "code": "ONI01", "price": null },
-        { "label": "5 kg", "code": "ONI05", "price": null }
+        { "label": "1 kg", "code": "ONI01", "price": null, "loose": true }
       ]
     },
     {
@@ -273,8 +272,7 @@
       "keywords": ["aloo", "alu", "batata", "urulakizhangu"],
       "image": "/sample/potato.webp",
       "variants": [
-        { "label": "1 kg", "code": "POT01", "price": 32 },
-        { "label": "5 kg", "code": "POT05", "price": 150 }
+        { "label": "1 kg", "code": "POT01", "price": 32, "loose": true }
       ]
     },
     {
@@ -284,8 +282,7 @@
       "keywords": ["tamatar", "thakkali"],
       "image": "/sample/tomato.webp",
       "variants": [
-        { "label": "500 g", "code": "TOM500", "price": null },
-        { "label": "1 kg", "code": "TOM1000", "price": null }
+        { "label": "1 kg", "code": "TOM1000", "price": null, "loose": true }
       ]
     },
     {

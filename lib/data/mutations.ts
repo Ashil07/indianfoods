@@ -1,4 +1,5 @@
 import { plural, tidy, uniqueSlug } from "@/lib/text";
+import { PER_KG_LABEL } from "@/lib/weight";
 import { parseWhatsAppNumber } from "@/lib/phone";
 import { newId } from "./id";
 import { StoreError } from "./store";
@@ -106,11 +107,12 @@ export function saveProduct(catalogue: Catalogue, input: ProductInput): Mutation
   const variants: Variant[] = input.variants.map((v, i) => ({
     id: v.id && oldIds.has(v.id) ? v.id : newId("var"),
     product_id: product.id,
-    label: tidy(v.label),
+    label: v.loose ? PER_KG_LABEL : tidy(v.label),
     code: v.code.trim(),
     price: v.price,
     in_stock: v.in_stock,
     sort_order: i,
+    loose: Boolean(v.loose),
   }));
   const kept = new Set(variants.map((v) => v.id));
   return {

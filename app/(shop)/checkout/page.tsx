@@ -10,7 +10,7 @@ import { LocationButton } from "@/components/shop/location-button";
 import { useCheckedCart } from "@/components/shop/use-cart";
 import { useShopTime } from "@/components/shop/use-shop-time";
 import { Button, ButtonLink, Card, EmptyState, FieldError, Notice, PageTitle, SelectField, TextArea, TextField } from "@/components/ui";
-import { cartStore, lineTitle, recheckCart, resolveCart } from "@/lib/cart";
+import { cartStore, linePrice, lineText, recheckCart, resolveCart } from "@/lib/cart";
 import { addCartNotices, cartNotices } from "@/lib/cart-notices";
 import {
   ADDRESS_LIMIT,
@@ -222,10 +222,10 @@ export default function CheckoutPage() {
           {orderable.map(({ line, variant }) => (
             <li key={line.variant_id} className="flex justify-between gap-4">
               <span>
-                {lineTitle(line)} x {line.quantity}
+                {lineText(line)}
               </span>
               <span className={variant!.price === null ? "text-sm text-muted" : ""}>
-                {formatPrice(variant!.price === null ? null : variant!.price * line.quantity)}
+                {formatPrice(variant!.price === null ? null : linePrice(variant!.price, line.quantity))}
               </span>
             </li>
           ))}

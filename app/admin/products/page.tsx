@@ -27,7 +27,7 @@ function StockToggle({ variant, product }: { variant: Variant; product: string }
   const [busy, setBusy] = useState(false);
   return (
     <Toggle
-      label={`${product} ${variant.label}: in stock`}
+      label={`${product} ${variant.loose ? "loose" : variant.label}: in stock`}
       showLabel={false}
       checked={variant.in_stock}
       disabled={busy}
@@ -109,9 +109,11 @@ export default function ProductsPage() {
                 {(view.variants.get(p.id) ?? []).map((v) => (
                   <li key={v.id} className="flex items-center gap-3">
                     <span className="min-w-0 flex-1 py-1 text-sm">
-                      <span className="font-medium">{v.label || "One size"}</span>
+                      <span className="font-medium">{v.loose ? "Loose" : v.label || "One size"}</span>
                       <span className="text-muted"> · {v.code}</span>
-                      <span className="block">{formatPrice(v.price)}</span>
+                      <span className="block">{formatPrice(v.price)}
+                        {v.loose && v.price !== null && " per kg"}
+                      </span>
                     </span>
                     <span className={`text-sm ${v.in_stock ? "text-muted" : "font-medium text-danger"}`}>
                       {v.in_stock ? "In stock" : "Out of stock"}

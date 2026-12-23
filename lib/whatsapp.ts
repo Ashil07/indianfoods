@@ -1,5 +1,5 @@
 import type { ResolvedLine } from "@/lib/cart";
-import { lineTitle } from "@/lib/cart";
+import { linePrice, lineText } from "@/lib/cart";
 import { shortDate } from "@/lib/dates";
 import { formatRupees } from "@/lib/money";
 
@@ -39,9 +39,9 @@ function clean(text: string): string {
 export function buildOrderMessage(orderId: string, lines: ResolvedLine[], details: OrderDetails): string {
   const ordered = lines.filter((l) => l.available && l.product && l.variant);
   const items = ordered.map(({ line, product, variant }, i) => {
-    const title = lineTitle({ name: product!.name, label: variant!.label });
-    const amount = variant!.price === null ? "price on request" : formatRupees(variant!.price * line.quantity);
-    return `${i + 1}. ${title} x ${line.quantity} = ${amount}`;
+    const text = lineText({ ...line, name: product!.name, label: variant!.label });
+    const amount = variant!.price === null ? "price on request" : formatRupees(linePrice(variant!.price, line.quantity));
+    return `${i + 1}. ${text} = ${amount}`;
   });
 
   const facts: [string, string][] = [

@@ -4,62 +4,95 @@ import Link from "next/link";
 import { useState } from "react";
 import { MinusIcon, PlusIcon } from "@/components/ui/icons";
 import { ShopImage } from "@/components/ui/shop-image";
-import { cartStore, lineTitle, MAX_QUANTITY, setQuantity } from "@/lib/cart";
+import { amountText, cartStore, linePrice, lineTitle, MAX_QUANTITY, setQuantity } from "@/lib/cart";
 import type { Product, Variant } from "@/lib/data";
-import { formatPrice } from "@/lib/money";
+import { formatPrice, formatRupees } from "@/lib/money";
 import { highlight } from "@/lib/search/text";
+import { formatWeight, WEIGHT } from "@/lib/weight";
+import { WeightSlider } from "./weight-slider";
 
 /** "Add", which turns into - 1 + once the item is in the cart. */
-export function AddControl({ product, variant, onAdd }: { product: Product; variant: Variant; onAdd?: () => void }) {
+export function AddControl({
+  product,
+  variant,
+  startWeight,
+  onAdd,
+}: {
+  product: Product;
+  variant: Variant;
+  /** Where the slider starts for a loose item, in kg. */
+  startWeight?: number | null;
+  onAdd?: () => void;
+}) {
   const line = cartStore.use().find((l) => l.variant_id === variant.id);
-  const title = lineTitle({ name: product.name, label: variant.label });
+  const title = lineTitle({ name: product.name, label: variant.label, loose: variant.loose });
+  // The weight on the slider until the item is added. After that the cart holds it.
+  const [weight, setWeight] = useState(startWeight ?? 1);
+  const loose = Boolean(variant.loose);
+  const amount = line?.quantity ?? (loose ? weight : 1);
 
   if (!variant.in_stock)
     return <span className="flex min-h-11 items-center justify-center text-sm font-medium text-danger">Out of stock</span>;
-  if (!line)
-    return (
-      <button
-        type="button"
-        aria-label={`Add ${title}`}
-        onClick={() => {
-          setQuantity(product, variant, 1);
-          onAdd?.();
-        }}
-        className="min-h-11 w-full rounded-lg border border-brand bg-surface px-4 font-semibold text-brand hover:bg-brand-soft"
-      >
-        Add
-      </button>
-    );
-  return <QuantityControl title={title} quantity={line.quantity} onChange={(q) => setQuantity(product, variant, q)} />;
+  const button = line ? (
+    <QuantityControl title={title} quantity={amount} loose={loose} onChange={(q) => setQuantity(product, variant, q)} />
+  ) : (
+    <button
+      type="button"
+      aria-label={loose ? `Add ${formatWeight(amount)} of ${title}` : `Add ${title}`}
+      onClick={() => {
+        setQuantity(product, variant, amount);
+        onAdd?.();
+      }}
+      className="min-h-11 w-full rounded-lg border border-brand bg-surface px-4 font-semibold text-brand hover:bg-brand-soft"
+    >
+      {loose ? `Add ${formatWeight(amount)}` : "Add"}
+    </button>
+  );
+  if (!loose) return button;
+  return (
+    <div>
+      {variant.price !== null && (
+        <p className="text-sm text-muted">
+          {formatWeight(amount)} costs {formatRupees(linePrice(variant.price, amount))}
+        </p>
+      )}
+      <WeightSlider title={title} kg={amount} onChange={line ? (kg) => setQuantity(product, variant, kg) : setWeight} />
+      {button}
+    </div>
+  );
 }
 
 export function QuantityControl({
   title,
   quantity,
+  loose = false,
   onChange,
 }: {
   title: string;
+  /** In kg for a loose item. */
   quantity: number;
+  loose?: boolean;
   onChange: (quantity: number) => void;
 }) {
+  const { min, max, step } = loose ? WEIGHT : { min: 1, max: MAX_QUANTITY, step: 1 };
   return (
     <div className="flex min-h-11 w-full items-stretch justify-between rounded-lg bg-brand text-on-brand">
       <button
         type="button"
-        aria-label={quantity === 1 ? `Remove ${title}` : `One less ${title}`}
-        onClick={() => onChange(quantity - 1)}
+        aria-label={quantity <= min ? `Remove ${title}` : `One less ${title}`}
+        onClick={() => onChange(quantity - step)}
         className="flex w-11 items-center justify-center rounded-l-lg hover:bg-brand-dark"
       >
         <MinusIcon className="size-4" />
       </button>
       <span aria-live="polite" className="flex min-w-6 items-center justify-center font-semibold">
-        {quantity}
+        {amountText({ quantity, loose })}
       </span>
       <button
         type="button"
         aria-label={`One more ${title}`}
-        disabled={quantity >= MAX_QUANTITY}
-        onClick={() => onChange(quantity + 1)}
+        disabled={quantity >= max}
+        onClick={() => onChange(quantity + step)}
         className="flex w-11 items-center justify-center rounded-r-lg hover:bg-brand-dark disabled:opacity-40"
       >
         <PlusIcon className="size-4" />
@@ -67,6 +100,8 @@ export function QuantityControl({
     </div>
   );
 }
+
+const sizeName = (v: Variant) => (v.loose ? "Loose" : v.label || "Standard");
 
 function VariantButtons({
   variants,
@@ -77,7 +112,7 @@ function VariantButtons({
   selected: Variant;
   onSelect: (variant: Variant) => void;
 }) {
-  if (variants.length < 2) return selected.label ? <p className="text-sm text-muted">{selected.label}</p> : null;
+  if (variants.length < 2) return selected.label && !selected.loose ? <p className="text-sm text-muted">{selected.label}</p> : null;
   return (
     <div role="group" aria-label="Size" className="flex flex-wrap gap-1.5">
       {variants.map((v) => (
@@ -85,13 +120,13 @@ function VariantButtons({
           key={v.id}
           type="button"
           aria-pressed={v.id === selected.id}
-          aria-label={v.in_stock ? v.label : `${v.label}, out of stock`}
+          aria-label={v.in_stock ? sizeName(v) : `${sizeName(v)}, out of stock`}
           onClick={() => onSelect(v)}
-          className={`min-h-9 rounded-md border px-2.5 text-sm ${
+          className={`min-h-11 min-w-11 rounded-md border px-2.5 text-sm ${
             v.id === selected.id ? "border-brand bg-brand-soft font-semibold text-brand-dark" : "border-line bg-surface"
           } ${v.in_stock ? "" : "text-muted line-through"}`}
         >
-          {v.label || "Standard"}
+          {sizeName(v)}
         </button>
       ))}
     </div>
@@ -117,6 +152,8 @@ export interface ProductCardProps {
   layout?: "tile" | "row" | "page";
   /** The size a search asked for. */
   suggestedVariantId?: string | null;
+  /** The weight a search asked for, in kg. */
+  suggestedWeight?: number | null;
   search?: { tokens: string[]; terms: Set<string>; keyword: string | null };
   onOpen?: (href: string) => void;
   onAdd?: () => void;
@@ -127,6 +164,7 @@ export function ProductCard({
   variants,
   layout = "tile",
   suggestedVariantId,
+  suggestedWeight,
   search,
   onOpen,
   onAdd,
@@ -162,7 +200,17 @@ export function ProductCard({
   const price = (
     <p className={selected.price === null ? "text-sm font-medium text-muted" : "font-semibold"}>
       {formatPrice(selected.price)}
+      {selected.loose && selected.price !== null && " per kg"}
     </p>
+  );
+  const add = (
+    <AddControl
+      key={`${selected.id}:${suggestedWeight ?? ""}`}
+      product={product}
+      variant={selected}
+      startWeight={suggestedWeight}
+      onAdd={onAdd}
+    />
   );
 
   if (layout === "page")
@@ -178,9 +226,7 @@ export function ProductCard({
           <h1 className="text-2xl font-semibold">{product.name}</h1>
           <div className="text-xl">{price}</div>
           {buttons}
-          <div className="max-w-56">
-            <AddControl product={product} variant={selected} onAdd={onAdd} />
-          </div>
+          <div className={selected.loose ? "max-w-sm" : "max-w-56"}>{add}</div>
           {product.description && <p className="whitespace-pre-line text-muted">{product.description}</p>}
         </div>
       </article>
@@ -198,12 +244,17 @@ export function ProductCard({
           </Link>
           {keyword}
           {buttons}
-          <div className="flex items-center justify-between gap-3">
-            {price}
-            <div className="w-32 shrink-0">
-              <AddControl product={product} variant={selected} onAdd={onAdd} />
+          {selected.loose ? (
+            <>
+              {price}
+              {add}
+            </>
+          ) : (
+            <div className="flex items-center justify-between gap-3">
+              {price}
+              <div className="w-32 shrink-0">{add}</div>
             </div>
-          </div>
+          )}
         </div>
       </article>
     );
@@ -217,7 +268,7 @@ export function ProductCard({
       {buttons}
       <div className="mt-auto flex flex-col gap-2">
         {price}
-        <AddControl product={product} variant={selected} onAdd={onAdd} />
+        {add}
       </div>
     </article>
   );

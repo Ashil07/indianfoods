@@ -18,8 +18,8 @@ export interface SampleFile {
     description: string;
     keywords: string[];
     image?: string;
-    /** `price` is in rupees; null means price on request. */
-    variants: { label: string; code: string; price: number | null; in_stock?: boolean }[];
+    /** `price` is in rupees; null means price on request. `loose` means sold by weight, priced for 1 kg. */
+    variants: { label: string; code: string; price: number | null; in_stock?: boolean; loose?: boolean }[];
   }[];
   banners: { image: string; link?: string }[];
   home_sections: { title: string; products: string[] }[];
@@ -66,6 +66,7 @@ export function buildSample(file: SampleFile): Catalogue {
         price: v.price === null ? null : Math.round(v.price * 100),
         in_stock: v.in_stock ?? true,
         sort_order: i,
+        loose: v.loose ?? false,
       }),
     );
   }

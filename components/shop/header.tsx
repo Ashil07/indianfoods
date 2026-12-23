@@ -9,7 +9,7 @@ import { SearchBar } from "./search-bar";
 
 export function Header() {
   const { catalogue, persistent } = useCatalogueState();
-  const count = cartStore.use().reduce((sum, l) => sum + (l.available ? l.quantity : 0), 0);
+  const count = cartStore.use().reduce((sum, l) => sum + (l.available ? (l.loose ? 1 : l.quantity) : 0), 0);
   return (
     <>
       <header className="sticky top-0 z-40 bg-brand pt-[env(safe-area-inset-top)] text-on-brand">

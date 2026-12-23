@@ -41,6 +41,8 @@ export interface Variant {
   price: number | null;
   in_stock: boolean;
   sort_order: number;
+  /** Sold by weight: the price is for 1 kg and the customer slides to a weight. */
+  loose?: boolean;
 }
 
 export interface HomeSection {
@@ -103,6 +105,7 @@ export interface VariantInput {
   code: string;
   price: number | null;
   in_stock: boolean;
+  loose?: boolean;
 }
 
 export interface ProductInput {

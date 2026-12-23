@@ -47,7 +47,7 @@ Before you start: use one phone, set your own WhatsApp number, then **Admin > Se
 
 1. Open the home page. Point out the top panel, the delivery note, offers, categories and sections.
 2. Tap the search bar and type `panner`, spelled wrong. Paneer still comes first. Tap **Add** without leaving search.
-3. Search `pyaz`. Onion appears, with "Price on request". Add it.
+3. Search `pyaz`. Onion appears, with "Price on request". Drag the slider to 2.5 kg and add it.
 4. Search `rice 5 kg`. The 5 kg size is already chosen.
 5. Open the cart, change a quantity, and show the delivery note and the "priced on request" note.
 6. Tap **Continue to delivery details**. Tap **Place order on WhatsApp** with the form empty to show the messages beside each field. Fill it in and try **Share my location**.
@@ -65,7 +65,7 @@ Before you start: use one phone, set your own WhatsApp number, then **Admin > Se
 
 ## Change the sample data
 
-Edit `data/sample-catalogue.json`. Prices are in rupees, and `null` means price on request. Products refer to categories by name, and home sections refer to products by name.
+Edit `data/sample-catalogue.json`. Prices are in rupees, and `null` means price on request. Add `"loose": true` to a size to sell it by weight with the kg slider; its price is then for 1 kg. Products refer to categories by name, and home sections refer to products by name.
 
 Pictures go in `public/`, for example `public/sample/paneer.webp` is used as `/sample/paneer.webp`.
 
@@ -74,6 +74,12 @@ The sample photos are openly licensed pictures from Open Food Facts, its sister 
 The words and products in the coloured panel at the top of the home page are in `components/shop/hero.tsx`.
 
 A browser that has already opened the site keeps its own saved copy. Use **Admin > Settings > Reset demo** to load the new sample data.
+
+## Loose items and the kg slider
+
+In **Admin > Products**, turn on **Sold loose by weight** for a size and enter the price for 1 kg. A product can have a loose size and packs side by side. The slider runs from 500 g to 10 kg in 500 g steps; change that in `lib/weight.ts`.
+
+An Excel import can't turn the slider on, but it keeps it on when you update the price of a loose item with the size `1 kg`.
 
 ## Change the look
 

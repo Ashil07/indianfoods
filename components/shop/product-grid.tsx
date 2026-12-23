@@ -8,7 +8,7 @@ import { ProductCard, type ProductCardProps } from "./product-card";
 
 const PAGE = 48;
 
-type Item = Pick<ProductCardProps, "product" | "variants" | "suggestedVariantId" | "search">;
+type Item = Pick<ProductCardProps, "product" | "variants" | "suggestedVariantId" | "suggestedWeight" | "search">;
 
 /** A grid that draws long lists a page at a time, so phones stay quick. */
 export function ProductGrid({ items }: { items: Item[] }) {

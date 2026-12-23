@@ -1,6 +1,7 @@
 import MiniSearch, { type Query } from "minisearch";
 import type { Catalogue, Category, Product, Variant } from "@/lib/data/types";
 import { type CatalogueView, viewOf } from "@/lib/data/view";
+import { allWeights, weightInWord } from "@/lib/weight";
 import { compactCode, prefixDistance, similarity, soundOf, tokenise, tokeniseQuery } from "./text";
 
 /*
@@ -28,6 +29,8 @@ export interface ProductHit {
   variants: Variant[];
   /** The size to pre-select, when the search named a size or a code. */
   variantId: string | null;
+  /** The weight to start the slider at, when the search named one: "onion 3 kg". */
+  weight: number | null;
   /** The keyword that matched, when the name itself didn't: "pyaz". */
   matchedKeyword: string | null;
   rank: number;
@@ -111,7 +114,7 @@ export class SearchIndex {
         id: p.id,
         name: field(withJoinedPairs(name)),
         category: field(wordsOfCategory.get(p.category_id) ?? []),
-        label: field(variants.flatMap((v) => tokenise(v.label))),
+        label: field(variants.flatMap((v) => [v.label, ...(v.loose ? allWeights() : [])]).flatMap(tokenise)),
         code: field(codes),
         keywords: field(p.keywords.flatMap((k) => withJoinedPairs(tokenise(k)))),
         description: field(tokenise(p.description)),
@@ -246,6 +249,7 @@ export class SearchIndex {
             product,
             variants,
             variantId,
+            weight: weightAsked(tokens),
             matchedKeyword: detail === RANK.keyword ? this.keywordFor(product, tokens, expansions) : null,
             rank: looseness > 0 ? RANK.typo : detail,
           },
@@ -264,7 +268,7 @@ export class SearchIndex {
       const product = this.view.product.get(exactCode.product_id)!;
       const variants = this.view.variants.get(product.id) ?? [];
       scored.push({
-        hit: { product, variants, variantId: exactCode.id, matchedKeyword: null, rank: RANK.exactName },
+        hit: { product, variants, variantId: exactCode.id, weight: null, matchedKeyword: null, rank: RANK.exactName },
         inStock: true,
         detail: -1,
         looseness: 0,
@@ -337,6 +341,7 @@ export class SearchIndex {
           product,
           variants: this.view.variants.get(product.id) ?? [],
           variantId: null,
+          weight: weightAsked(tokens),
           matchedKeyword: null,
           rank: RANK.typo,
         }),
@@ -362,6 +367,8 @@ function fieldRank(field: string, match: Match, onlySizes: boolean): number {
       return RANK.description;
   }
 }
+
+const weightAsked = (tokens: string[]) => tokens.map(weightInWord).find((w) => w !== null) ?? null;
 
 /** Picks the size the search asked for, or null if it didn't name one. */
 function pickVariant(variants: Variant[], tokens: string[]): string | null {

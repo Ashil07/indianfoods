@@ -4,6 +4,7 @@ import type { Catalogue, Category, HomeSectionItem, ImportRow, ImportSummary, Pr
 import { sectionItem } from "@/lib/data/mutations";
 import { viewOf } from "@/lib/data/view";
 import { codeKey, normaliseName, tidy, uniqueSlug } from "@/lib/text";
+import { isPerKg, PER_KG_LABEL } from "@/lib/weight";
 
 export interface ImportPlan {
   changes: Changes;
@@ -167,9 +168,11 @@ export function planImport(allRows: ImportRow[], catalogue: Catalogue): ImportPl
       const after: Variant = {
         ...before,
         product_id: product.id,
-        label: tidy(row.variant),
+        label: before.loose && isPerKg(row.variant) ? PER_KG_LABEL : tidy(row.variant),
         price: row.price,
         in_stock: row.in_stock ?? before.in_stock,
+        // A price for "5 kg" can't be used as a price per kg, so that turns the slider off.
+        loose: Boolean(before.loose) && isPerKg(row.variant),
         sort_order: moved ? order++ : before.sort_order,
       };
       if (moved) newHome.set(before.id, product.id);
@@ -177,6 +180,7 @@ export function planImport(allRows: ImportRow[], catalogue: Catalogue): ImportPl
         moved ||
         before.label !== after.label ||
         before.price !== after.price ||
+        Boolean(before.loose) !== after.loose ||
         before.in_stock !== after.in_stock;
       if (variantChanged) putVariants.push(after);
       if (variantChanged || productChanged) updated++;

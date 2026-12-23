@@ -21,6 +21,7 @@ export function searchProps(result: SearchResult, hit: ProductHit) {
     product: hit.product,
     variants: hit.variants,
     suggestedVariantId: hit.variantId,
+    suggestedWeight: hit.weight,
     search: { tokens: result.tokens, terms: result.looseTerms, keyword: hit.matchedKeyword },
   };
 }

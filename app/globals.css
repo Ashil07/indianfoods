@@ -73,3 +73,44 @@ input[type="search"]::-webkit-search-cancel-button {
     display: none;
   }
 }
+
+/* The kg slider. The whole 44px height can be touched; the thumb is big enough for a thumb. */
+.weight-slider {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+  /* Sideways drags move the slider, up-and-down ones scroll the page. */
+  touch-action: pan-y;
+}
+.weight-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--color-brand) var(--filled), var(--color-line) var(--filled));
+}
+.weight-slider::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--color-brand) var(--filled), var(--color-line) var(--filled));
+}
+.weight-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -10px;
+  border: 3px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-brand);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+}
+.weight-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-brand);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+}

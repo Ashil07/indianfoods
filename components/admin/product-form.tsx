@@ -22,6 +22,7 @@ interface VariantDraft {
   code: string;
   price: string;
   in_stock: boolean;
+  loose: boolean;
 }
 interface Draft {
   name: string;
@@ -33,7 +34,7 @@ interface Draft {
   variants: VariantDraft[];
 }
 
-const blankVariant = (): VariantDraft => ({ key: newId("row"), label: "", code: "", price: "", in_stock: true });
+const blankVariant = (): VariantDraft => ({ key: newId("row"), label: "", code: "", price: "", in_stock: true, loose: false });
 
 /** Reads the form. Prices that can't be understood come back as errors, not as a guess. */
 function readDraft(draft: Draft, id: string | undefined): { input: ProductInput; priceErrors: FieldErrors } {
@@ -41,7 +42,7 @@ function readDraft(draft: Draft, id: string | undefined): { input: ProductInput;
   const variants = draft.variants.map((v, i) => {
     const price = parsePrice(v.price);
     if (!price.ok) priceErrors[`variants.${i}.price`] = price.error;
-    return { id: v.id, label: v.label, code: v.code, price: price.ok ? price.price : null, in_stock: v.in_stock };
+    return { id: v.id, label: v.label, code: v.code, price: price.ok ? price.price : null, in_stock: v.in_stock, loose: v.loose };
   });
   return { input: { ...draft, id, keywords: parseKeywords(draft.keywords), variants }, priceErrors };
 }
@@ -60,7 +61,7 @@ export function ProductForm({ product, variants }: { product?: Product; variants
     active: product?.active ?? true,
     variants:
       variants.length > 0
-        ? variants.map((v) => ({ key: v.id, id: v.id, label: v.label, code: v.code, price: priceToInput(v.price), in_stock: v.in_stock }))
+        ? variants.map((v) => ({ key: v.id, id: v.id, label: v.label, code: v.code, price: priceToInput(v.price), in_stock: v.in_stock, loose: Boolean(v.loose) }))
         : [blankVariant()],
   }));
   const [tried, setTried] = useState(false);
@@ -146,7 +147,7 @@ export function ProductForm({ product, variants }: { product?: Product; variants
       <h2 className="pt-2 text-lg font-semibold">Sizes and prices</h2>
       <FieldError>{errors.variants}</FieldError>
       {value.variants.map((v, i) => {
-        const name = v.label || `size ${i + 1}`;
+        const name = v.loose ? "loose" : v.label || `size ${i + 1}`;
         return (
           <Card key={v.key} className="space-y-3">
             <div className="flex items-center justify-between">
@@ -167,16 +168,24 @@ export function ProductForm({ product, variants }: { product?: Product; variants
                 </IconButton>
               </div>
             </div>
+            <Toggle
+              label="Sold loose by weight (kg slider)"
+              checked={v.loose}
+              onChange={(loose) => setVariant(i, { loose })}
+            />
+            {v.loose && <FieldError>{errors[`variants.${i}.label`]}</FieldError>}
             <div className="grid gap-3 sm:grid-cols-3">
-              <TextField
-                label="Size"
-                optional={value.variants.length === 1}
-                placeholder="500 g, 5 pcs, Large"
-                value={v.label}
-                error={errors[`variants.${i}.label`]}
-                maxLength={LIMITS.label}
-                onChange={(e) => setVariant(i, { label: e.target.value })}
-              />
+              {!v.loose && (
+                <TextField
+                  label="Size"
+                  optional={value.variants.length === 1}
+                  placeholder="500 g, 5 pcs, Large"
+                  value={v.label}
+                  error={errors[`variants.${i}.label`]}
+                  maxLength={LIMITS.label}
+                  onChange={(e) => setVariant(i, { label: e.target.value })}
+                />
+              )}
               <TextField
                 label="Product code"
                 autoCapitalize="characters"
@@ -188,7 +197,7 @@ export function ProductForm({ product, variants }: { product?: Product; variants
                 onChange={(e) => setVariant(i, { code: e.target.value })}
               />
               <TextField
-                label="Price (₹)"
+                label={v.loose ? "Price for 1 kg (₹)" : "Price (₹)"}
                 inputMode="decimal"
                 autoComplete="off"
                 placeholder="Price on request"
