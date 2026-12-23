@@ -1,0 +1,407 @@
+{
+  "settings": {
+    "shop_name": "Indian Foods",
+    "delivery_slots": [
+      { "name": "Morning", "start": "08:00", "end": "12:00" },
+      { "name": "Afternoon", "start": "12:00", "end": "16:00" },
+      { "name": "Evening", "start": "16:00", "end": "20:00" }
+    ],
+    "delivery_disclaimer": "Delivery times are approximate. Your order may arrive earlier or later than the time you choose. The shop will confirm on WhatsApp.",
+    "booking_days_ahead": 7
+  },
+  "categories": [
+    {
+      "name": "Frozen",
+      "image": "/sample/mccain-french-fries.webp",
+      "subcategories": [
+        { "name": "Frozen Parathas", "image": "/sample/haldirams-homestyle-paratha.webp" },
+        { "name": "Frozen Snacks", "image": "/sample/mccain-smiles.webp" },
+        { "name": "Frozen Vegetables", "image": "/sample/safal-frozen-mixed-vegetables.webp" }
+      ]
+    },
+    { "name": "Dairy", "image": "/sample/amul-butter.webp" },
+    { "name": "Rice & Flour", "image": "/sample/india-gate-basmati-rice.webp" },
+    { "name": "Vegetables", "image": "/sample/tomato.webp" },
+    { "name": "Dal & Spices", "image": "/sample/eastern-kashmiri-chilli-powder.webp" },
+    { "name": "Tea & Snacks", "image": "/sample/tata-tea-premium.webp" },
+    { "name": "Household", "image": "/sample/vim-dishwash-bar.webp" }
+  ],
+  "products": [
+    {
+      "name": "Haldiram's Homestyle Paratha",
+      "category": "Frozen Parathas",
+      "description": "Layered wheat flatbread. Cook straight from the freezer on a hot tawa for 2 minutes a side.",
+      "keywords": ["parotta", "porotta", "prantha", "roti", "haldirams", "plain paratha"],
+      "image": "/sample/haldirams-homestyle-paratha.webp",
+      "variants": [
+        { "label": "5 pcs", "code": "PARP05", "price": 90 },
+        { "label": "20 pcs", "code": "PARP20", "price": 320 }
+      ]
+    },
+    {
+      "name": "Frozen Aloo Paratha",
+      "category": "Frozen Parathas",
+      "description": "Wheat paratha with a spiced potato filling. Ready in 5 minutes.",
+      "keywords": ["potato paratha", "stuffed paratha", "prantha"],
+      "image": "/sample/frozen-aloo-paratha.webp",
+      "variants": [
+        { "label": "4 pcs", "code": "PARA04", "price": 120 },
+        { "label": "10 pcs", "code": "PARA10", "price": 280 }
+      ]
+    },
+    {
+      "name": "Frozen Paneer Paratha",
+      "category": "Frozen Parathas",
+      "description": "Wheat paratha filled with paneer, coriander and mild spices.",
+      "keywords": ["cottage cheese paratha", "stuffed paratha"],
+      "image": "/sample/frozen-paneer-paratha.webp",
+      "variants": [
+        { "label": "4 pcs", "code": "PARN04", "price": 140 }
+      ]
+    },
+    {
+      "name": "iD Malabar Parota",
+      "category": "Frozen Parathas",
+      "description": "Flaky Kerala-style layered paratha.",
+      "keywords": ["kerala parotta", "porotta", "lachha", "malabar paratha"],
+      "image": "/sample/id-malabar-parota.webp",
+      "variants": [
+        { "label": "5 pcs", "code": "PARM05", "price": 95 },
+        { "label": "10 pcs", "code": "PARM10", "price": 180, "in_stock": false }
+      ]
+    },
+    {
+      "name": "Haldiram's Punjabi Samosa",
+      "category": "Frozen Snacks",
+      "description": "Potato and pea samosas. Deep fry or air fry from frozen.",
+      "keywords": ["singara", "snacks", "party", "haldirams", "veg samosa"],
+      "image": "/sample/haldirams-punjabi-samosa.webp",
+      "variants": [
+        { "label": "10 pcs", "code": "SAM10", "price": 110 },
+        { "label": "25 pcs", "code": "SAM25", "price": 250 }
+      ]
+    },
+    {
+      "name": "McCain French Fries",
+      "category": "Frozen Snacks",
+      "description": "Straight-cut potato fries for frying or baking.",
+      "keywords": ["finger chips", "aloo", "potato chips", "frozen fries"],
+      "image": "/sample/mccain-french-fries.webp",
+      "variants": [
+        { "label": "500 g", "code": "FRY500", "price": 105 },
+        { "label": "1 kg", "code": "FRY1000", "price": 195 }
+      ]
+    },
+    {
+      "name": "McCain Smiles",
+      "category": "Frozen Snacks",
+      "description": "Smiley-shaped mashed potato snacks. Fry or bake from frozen.",
+      "keywords": ["potato smiley", "aloo", "kids snacks"],
+      "image": "/sample/mccain-smiles.webp",
+      "variants": [
+        { "label": "415 g", "code": "SMI415", "price": 130 },
+        { "label": "750 g", "code": "SMI750", "price": 215 }
+      ]
+    },
+    {
+      "name": "McCain Chilli Garlic Potato Bites",
+      "category": "Frozen Snacks",
+      "description": "Crunchy potato bites with chilli and garlic.",
+      "keywords": ["aloo", "potato pops", "party"],
+      "image": "/sample/mccain-chilli-garlic-potato-bites.webp",
+      "variants": [
+        { "label": "420 g", "code": "BIT420", "price": 125 }
+      ]
+    },
+    {
+      "name": "Frozen Aloo Tikki",
+      "category": "Frozen Snacks",
+      "description": "Spiced potato patties for burgers, chaat or snacks.",
+      "keywords": ["potato patty", "cutlet", "burger"],
+      "image": "/sample/frozen-aloo-tikki.webp",
+      "variants": [
+        { "label": "8 pcs", "code": "TIK08", "price": 99 }
+      ]
+    },
+    {
+      "name": "Frozen Chicken Nuggets",
+      "category": "Frozen Snacks",
+      "description": "Crumbed chicken bites. Fry or bake from frozen.",
+      "keywords": ["murgh", "non veg", "snacks"],
+      "image": "/sample/frozen-chicken-nuggets.webp",
+      "variants": [
+        { "label": "500 g", "code": "NUG500", "price": 240, "in_stock": false }
+      ]
+    },
+    {
+      "name": "Frozen Green Peas",
+      "category": "Frozen Vegetables",
+      "description": "Shelled peas, frozen within hours of picking.",
+      "keywords": ["matar", "mutter", "hara matar"],
+      "image": "/sample/frozen-green-peas.webp",
+      "variants": [
+        { "label": "500 g", "code": "PEA500", "price": 75 },
+        { "label": "1 kg", "code": "PEA1000", "price": 140 }
+      ]
+    },
+    {
+      "name": "Safal Frozen Sweet Corn",
+      "category": "Frozen Vegetables",
+      "description": "Sweet corn kernels for soups, salads and snacks.",
+      "keywords": ["makai", "bhutta", "makka"],
+      "image": "/sample/safal-frozen-sweet-corn.webp",
+      "variants": [
+        { "label": "500 g", "code": "COR500", "price": 85 }
+      ]
+    },
+    {
+      "name": "Safal Frozen Mixed Vegetables",
+      "category": "Frozen Vegetables",
+      "description": "Carrot, beans, peas and corn, cut and ready to cook.",
+      "keywords": ["mix veg", "sabzi", "sabji"],
+      "image": "/sample/safal-frozen-mixed-vegetables.webp",
+      "variants": [
+        { "label": "500 g", "code": "MIX500", "price": 80 },
+        { "label": "1 kg", "code": "MIX1000", "price": 150 }
+      ]
+    },
+    {
+      "name": "Paneer",
+      "category": "Dairy",
+      "description": "Fresh, soft paneer for curries, tikka and bhurji.",
+      "keywords": ["cottage cheese", "chhena", "panir"],
+      "image": "/sample/paneer.webp",
+      "variants": [
+        { "label": "200 g", "code": "PAN200", "price": 85 },
+        { "label": "500 g", "code": "PAN500", "price": 205 },
+        { "label": "1 kg", "code": "PAN1000", "price": 400 }
+      ]
+    },
+    {
+      "name": "Amul Butter",
+      "category": "Dairy",
+      "description": "Salted table butter.",
+      "keywords": ["makhan", "maska"],
+      "image": "/sample/amul-butter.webp",
+      "variants": [
+        { "label": "100 g", "code": "BUT100", "price": 58 },
+        { "label": "500 g", "code": "BUT500", "price": 275 }
+      ]
+    },
+    {
+      "name": "Amul Masti Dahi",
+      "category": "Dairy",
+      "description": "Thick, smooth curd for meals, raita and lassi.",
+      "keywords": ["dahi", "yogurt", "yoghurt", "thayir", "curd"],
+      "image": "/sample/amul-masti-dahi.webp",
+      "variants": [
+        { "label": "400 g", "code": "CUR400", "price": 38 },
+        { "label": "1 kg", "code": "CUR1000", "price": 85 }
+      ]
+    },
+    {
+      "name": "Amul Pure Ghee",
+      "category": "Dairy",
+      "description": "Pure ghee with a rich aroma.",
+      "keywords": ["desi ghee", "clarified butter", "nei"],
+      "image": "/sample/amul-pure-ghee.webp",
+      "variants": [
+        { "label": "500 ml", "code": "GHE500", "price": 330 },
+        { "label": "1 L", "code": "GHE1000", "price": 640 }
+      ]
+    },
+    {
+      "name": "India Gate Basmati Rice",
+      "category": "Rice & Flour",
+      "description": "Long-grain aged rice for biryani and pulao.",
+      "keywords": ["chawal", "biryani rice", "pulao", "basmathi"],
+      "image": "/sample/india-gate-basmati-rice.webp",
+      "variants": [
+        { "label": "1 kg", "code": "RICB01", "price": null },
+        { "label": "5 kg", "code": "RICB05", "price": null }
+      ]
+    },
+    {
+      "name": "India Gate Sona Masoori Rice",
+      "category": "Rice & Flour",
+      "description": "Light medium-grain rice for everyday meals.",
+      "keywords": ["chawal", "daily rice", "sona masuri"],
+      "image": "/sample/india-gate-sona-masoori-rice.webp",
+      "variants": [
+        { "label": "1 kg", "code": "RICS01", "price": null },
+        { "label": "5 kg", "code": "RICS05", "price": null }
+      ]
+    },
+    {
+      "name": "Deccan Idli Rice",
+      "category": "Rice & Flour",
+      "description": "Short-grain parboiled rice for soft idlis and dosas.",
+      "keywords": ["chawal", "dosa rice", "boiled rice", "idly rice"],
+      "image": "/sample/deccan-idli-rice.webp",
+      "variants": [
+        { "label": "1 kg", "code": "RICI01", "price": 52 },
+        { "label": "5 kg", "code": "RICI05", "price": 245 }
+      ]
+    },
+    {
+      "name": "Aashirvaad Atta",
+      "category": "Rice & Flour",
+      "description": "Whole wheat flour for soft rotis and parathas.",
+      "keywords": ["gehu", "godhuma", "chapati flour", "chakki atta", "wheat flour", "ashirvad"],
+      "image": "/sample/aashirvaad-atta.webp",
+      "variants": [
+        { "label": "1 kg", "code": "ATT01", "price": 55 },
+        { "label": "5 kg", "code": "ATT05", "price": 260 },
+        { "label": "10 kg", "code": "ATT10", "price": 505 }
+      ]
+    },
+    {
+      "name": "Onion",
+      "category": "Vegetables",
+      "description": "Red onions. The price changes daily.",
+      "keywords": ["pyaz", "pyaaz", "kanda", "savala", "ulli"],
+      "image": "/sample/onion.webp",
+      "variants": [
+        { "label": "1 kg", "code": "ONI01", "price": null },
+        { "label": "5 kg", "code": "ONI05", "price": null }
+      ]
+    },
+    {
+      "name": "Potato",
+      "category": "Vegetables",
+      "description": "Fresh all-purpose potatoes.",
+      "keywords": ["aloo", "alu", "batata", "urulakizhangu"],
+      "image": "/sample/potato.webp",
+      "variants": [
+        { "label": "1 kg", "code": "POT01", "price": 32 },
+        { "label": "5 kg", "code": "POT05", "price": 150 }
+      ]
+    },
+    {
+      "name": "Tomato",
+      "category": "Vegetables",
+      "description": "Ripe red tomatoes. The price changes daily.",
+      "keywords": ["tamatar", "thakkali"],
+      "image": "/sample/tomato.webp",
+      "variants": [
+        { "label": "500 g", "code": "TOM500", "price": null },
+        { "label": "1 kg", "code": "TOM1000", "price": null }
+      ]
+    },
+    {
+      "name": "Toor Dal",
+      "category": "Dal & Spices",
+      "description": "Split pigeon peas for sambar and everyday dal.",
+      "keywords": ["arhar", "tur dal", "pulses", "lentils", "daal"],
+      "image": "/sample/toor-dal.webp",
+      "variants": [
+        { "label": "500 g", "code": "DALT500", "price": 88 },
+        { "label": "1 kg", "code": "DALT1000", "price": 170 }
+      ]
+    },
+    {
+      "name": "Swad Turmeric Powder",
+      "category": "Dal & Spices",
+      "description": "Ground turmeric with a deep yellow colour.",
+      "keywords": ["haldi", "manjal"],
+      "image": "/sample/swad-turmeric-powder.webp",
+      "variants": [
+        { "label": "100 g", "code": "TUR100", "price": 32.5 },
+        { "label": "200 g", "code": "TUR200", "price": 62 }
+      ]
+    },
+    {
+      "name": "Eastern Kashmiri Chilli Powder",
+      "category": "Dal & Spices",
+      "description": "Bright red chilli powder with mild heat.",
+      "keywords": ["lal mirch", "mirchi", "chili", "red chilli powder"],
+      "image": "/sample/eastern-kashmiri-chilli-powder.webp",
+      "variants": [
+        { "label": "100 g", "code": "CHI100", "price": 45 },
+        { "label": "200 g", "code": "CHI200", "price": 86 }
+      ]
+    },
+    {
+      "name": "Eastern Garam Masala",
+      "category": "Dal & Spices",
+      "description": "A warm spice mix for curries and gravies.",
+      "keywords": ["masala powder", "spice mix"],
+      "image": "/sample/eastern-garam-masala.webp",
+      "variants": [
+        { "label": "50 g", "code": "GAR050", "price": 48 },
+        { "label": "100 g", "code": "GAR100", "price": 90, "in_stock": false }
+      ]
+    },
+    {
+      "name": "Tata Tea Premium",
+      "category": "Tea & Snacks",
+      "description": "Strong black tea for a proper cup of chai.",
+      "keywords": ["chai", "chaya", "chai patti", "tea leaves", "tea powder"],
+      "image": "/sample/tata-tea-premium.webp",
+      "variants": [
+        { "label": "250 g", "code": "TEA250", "price": 120 },
+        { "label": "500 g", "code": "TEA500", "price": 230 }
+      ]
+    },
+    {
+      "name": "Haldiram's Aloo Bhujia",
+      "category": "Tea & Snacks",
+      "description": "Crisp, spicy potato and gram-flour noodles.",
+      "keywords": ["namkeen", "sev", "mixture", "haldirams"],
+      "image": "/sample/haldirams-aloo-bhujia.webp",
+      "variants": [
+        { "label": "200 g", "code": "BHU200", "price": 55 },
+        { "label": "400 g", "code": "BHU400", "price": 105 }
+      ]
+    },
+    {
+      "name": "Mysore Sandal Soap",
+      "category": "Household",
+      "description": "Sandalwood bath soap.",
+      "keywords": ["sabun", "nahane ka sabun", "toilet soap", "bath soap"],
+      "image": "/sample/mysore-sandal-soap.webp",
+      "variants": [
+        { "label": "Small", "code": "SOAP01", "price": 10 },
+        { "label": "Large", "code": "SOAP02", "price": 25 }
+      ]
+    },
+    {
+      "name": "Vim Dishwash Bar",
+      "category": "Household",
+      "description": "Cuts through grease on steel and non-stick pans.",
+      "keywords": ["bartan sabun", "vessel soap", "utensil cleaner"],
+      "image": "/sample/vim-dishwash-bar.webp",
+      "variants": [
+        { "label": "200 g", "code": "DIS200", "price": 20, "in_stock": false }
+      ]
+    }
+  ],
+  "banners": [
+    {
+      "image": "/sample/banner-frozen.webp",
+      "link": "/c/frozen-snacks"
+    },
+    {
+      "image": "/sample/banner-spices.webp",
+      "link": "/c/dal-and-spices"
+    },
+    {
+      "image": "/sample/banner-rice.webp",
+      "link": "/c/rice-and-flour"
+    }
+  ],
+  "home_sections": [
+    {
+      "title": "Frozen favourites",
+      "products": ["McCain French Fries", "McCain Smiles", "Haldiram's Punjabi Samosa", "iD Malabar Parota", "McCain Chilli Garlic Potato Bites", "Haldiram's Homestyle Paratha", "Frozen Green Peas"]
+    },
+    {
+      "title": "Daily essentials",
+      "products": ["Paneer", "Onion", "Potato", "Amul Masti Dahi", "Tomato", "Amul Butter"]
+    },
+    {
+      "title": "Rice, dal and more",
+      "products": ["India Gate Basmati Rice", "Deccan Idli Rice", "Aashirvaad Atta", "Toor Dal", "Eastern Kashmiri Chilli Powder", "Eastern Garam Masala", "Swad Turmeric Powder", "Tata Tea Premium"]
+    }
+  ]
+}
