@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/*
+ * THEME: change the shop's colours here. Every page uses these names
+ * (bg-brand, text-muted, border-line, ...), never a fixed colour.
+ */
+@theme {
+  --color-brand: #1f6b4a;
+  --color-brand-dark: #17523a;
+  --color-brand-soft: #e6f2ec;
+  --color-on-brand: #ffffff;
+
+  /* The home page's top panel. */
+  --color-accent: #f7bf3b;
+  --color-on-accent: #17382a;
+
+  --color-page: #f6f7f6;
+  --color-surface: #ffffff;
+  --color-ink: #1c2420;
+  --color-muted: #5b665f;
+  --color-line: #d9dfdb;
+
+  --color-danger: #b3261e;
+  --color-danger-soft: #fdecea;
+  --color-notice: #7a4b00;
+  --color-notice-soft: #fff4dc;
+  --color-highlight: #ffe59a;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  /* Headings and the shop name. The font itself is loaded in app/layout.tsx. */
+  --font-display: var(--font-baloo), var(--font-sans);
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+summary,
+[role="button"] {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* Under 16px, iPhones zoom the page when a field is tapped. */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  display: none;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
